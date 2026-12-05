@@ -1,0 +1,75 @@
+# DreamerV3 settings for Go2 navigation.
+#
+# These blocks are layered ON TOP of the official dreamerv3/configs.yaml
+# (third_party/dreamerv3/dreamerv3/configs.yaml). Anything not set here keeps
+# the official DreamerV3 default. Pick blocks with --configs, left to right:
+#
+#   python scripts/train.py --configs go2nav                  # GPU (default)
+#   python scripts/train.py --configs go2nav go2nav_cpu       # CPU, tiny model
+#   python scripts/train.py --configs go2nav go2nav_real      # + real-dog data
+
+# New keys that the official config does not have. train.py adds these to the
+# official "defaults" block before anything else is applied.
+extra_defaults:
+  # Random warm-up: total random-command steps before the agent takes over.
+  # Steps already stored in the offline sim data count toward this number.
+  prefill: 5000
+  # Folders of saved replay episodes (.npz) to load into the replay buffer
+  # before training, comma separated ('' = none). Relative paths are relative
+  # to the repo root.
+  offline_sim_dirs: 'data/sim_prefill'
+  offline_real_dirs: ''
+  env:
+    go2nav: {length: 500, use_seed: True}
+
+go2nav:
+  task: go2nav_obstacles
+
+  # Each training batch = 16 sequences x 64 steps = 1,024 replayed steps.
+  batch_size: 16
+  batch_length: 64
+  report_length: 64
+  # We store raw observations only (no cached latent states) in replay, so
+  # that random-warm-up and real-dog episodes have exactly the same format
+  # as online data.
+  replay_context: 0
+  replay.size: 1e6
+
+  run:
+    steps: 3e5          # environment steps (30,000 s = 8.3 h of sim time)
+    envs: 4             # simulators running in parallel
+    # train_ratio = replayed steps per environment step. One update replays
+    # 1,024 steps, so 512 means one gradient update every 2 env steps: the
+    # "every 2 steps in simulation" from the exam.
+    train_ratio: 512
+    log_every: 60       # seconds
+    report_every: 300
+    save_every: 900
+
+  # Model size. size12m fits comfortably on one consumer NVIDIA GPU.
+  # (The official config also has size1m, size25m, size50m, ...)
+  .*\.rssm: {deter: 2048, hidden: 256, classes: 16}
+  .*\.depth: 16
+  .*\.units: 256
+
+  # Imagination horizon H = 15 (the official default, written out here
+  # because it is one of the exam questions).
+  agent.imag_length: 15
+
+  logger.outputs: [jsonl, scope]
+
+# Add this block to also train on converted real-dog teleop episodes.
+go2nav_real:
+  offline_real_dirs: 'data/real_dog/replay'
+
+# For machines without a GPU (and for the quick demo run in docs/).
+# Same algorithm, much smaller networks, fewer updates.
+go2nav_cpu:
+  jax: {platform: cpu, compute_dtype: float32, prealloc: False}
+  .*\.rssm: {deter: 256, hidden: 64, classes: 8}
+  .*\.stoch: 16
+  .*\.depth: 8
+  .*\.units: 128
+  .*\.blocks: 4
+  batch_size: 8
+  run: {envs: 2, train_ratio: 128, log_every: 30, report_every: 120, save_every: 600}

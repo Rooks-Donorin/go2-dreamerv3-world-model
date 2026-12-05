@@ -1,0 +1,30 @@
+# Python 3.11 is recommended (the version the official DreamerV3 Dockerfile uses).
+#
+# JAX: the GPU build is installed by setup_wsl.sh with
+#   pip install "jax[cuda12]==0.4.33"
+# (that is the version danijar/dreamerv3 pins). On a CPU-only machine use
+#   pip install "jax==0.4.33"
+#
+# Official DreamerV3 dependencies (from third_party/dreamerv3/requirements.txt,
+# minus the Atari/Minecraft extras we do not need):
+chex==0.1.90
+einops==0.8.2
+elements==3.22.4
+granular==0.25.0
+jaxtyping==0.3.11
+ninjax==3.6.3
+optax==0.2.5
+portal==3.8.4
+scope==0.8.1
+tqdm
+numpy==1.26.4
+colored-traceback
+cloudpickle
+ruamel.yaml
+# Simulator and our tools:
+mujoco==3.3.7
+matplotlib
+imageio
+imageio-ffmpeg
+python-docx
+pytest
