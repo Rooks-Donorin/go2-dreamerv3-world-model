@@ -440,9 +440,13 @@ def build(args):
   else:
     r.p('[Training metrics not found: run make_report.py with --logdir.]',
         italic=True)
-  r.figure('train_world_model.png', 'World-model losses. Each reconstruction '
-           'head and the reward and continue heads improve as more data '
-           'arrives; the KL term falls toward the 1-nat free-bits floor.')
+  r.figure('train_world_model.png', 'World-model losses. Every '
+           'reconstruction head and the reward and continue heads drop '
+           'quickly once training starts and keep improving. The KL term '
+           'first falls, then rises slowly: as the model improves, its '
+           'latent state carries more information about each observation '
+           '(it stays above the 1-nat free-bits floor, so the latent is not '
+           'collapsing).')
   r.figure('train_episode.png', 'Task performance of the policy while it '
            'collects data (stochastic actions).')
   r.figure('train_actor_critic.png', 'Actor-critic statistics from the '
@@ -465,14 +469,34 @@ def build(args):
   if openloop:
     c = openloop['curves']
     li, lo, ll = c['img/lidar'], c['obs/lidar'], c['last/lidar']
-    r.p('I gave the trained world model 16 real steps of a held-out episode, '
-        'then let it imagine the next 48 steps using only the actions that '
-        'were actually taken, and decoded each imagined state back into a '
-        f'lidar scan. The mean lidar error is {li[0]:.2f} m one step ahead, '
-        f'{li[14]:.2f} m at step 15 and {li[-1]:.2f} m at step {len(li)}. '
-        f'When the model sees every observation the error stays near '
-        f'{np.mean(lo):.2f} m. Simply repeating the last real scan gives '
-        f'{ll[14]:.2f} m at step 15.')
+    vi, vl = c['img/velocity'], c['last/velocity']
+    r.p('I gave the trained world model 16 real steps of a held-out episode '
+        '(new random layouts, never seen in training), then let it imagine '
+        'the next 48 steps using only the actions that were actually taken, '
+        'and decoded each imagined state back into lidar ranges, velocity '
+        'and reward.')
+    r.bullets([
+        ('Lidar (obstacle geometry). ', f'The imagined error grows steadily: '
+         f'{li[0]:.2f} m one step ahead, {li[14]:.2f} m at step 15 and '
+         f'{li[-1]:.2f} m at step {len(li)}. With observations every step '
+         f'the error stays flat at about {np.mean(lo):.2f} m, which is the '
+         'reconstruction floor of this small CPU-sized model. So the dream '
+         f'is {li[14] - np.mean(lo):.2f} m worse than that floor after 15 '
+         f'steps and {li[-1] - np.mean(lo):.2f} m worse after {len(li)}: '
+         'the longer it imagines without observations, the further it '
+         'drifts from reality.'),
+        ('Velocity (how the dog moves). ', f'The imagined velocity error '
+         f'stays almost flat ({vi[0]:.2f} at step 1, {vi[14]:.2f} at step '
+         f'15, {vi[-1]:.2f} at step {len(vi)}), while simply repeating the '
+         f'last measured velocity is off by {vl[14]:.2f} at step 15. The '
+         'model has learned how commands change the dog\'s motion.'),
+        ('Caveat. ', 'For the first few steps, repeating the last '
+         'lidar scan is more accurate than this small model\'s decoder, '
+         'whose scans are blurry (Figure below). The GPU configuration '
+         '(size12m, about 10x larger) and a longer run are expected to lower '
+         'the floor; re-run scripts/openloop_eval.py on that run to update '
+         'these numbers.'),
+    ])
   r.figure('wm_openloop_error.png', 'Open-loop prediction error versus how '
            'many steps the world model has been imagining without '
            'observations. The grey line marks H = 15.')

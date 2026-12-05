@@ -64,6 +64,7 @@ real_dog/
 configs/go2nav.yaml         DreamerV3 settings for this task
 data/                       the collected training data (see data/README.md)
 docs/                       Word report, figures, results, videos
+runs/cpu_demo/              logs + final checkpoint of the CPU demo run
 tests/                      tests for the env, data format and converter
 third_party/dreamerv3       official DreamerV3, pinned git submodule
 ```
@@ -110,6 +111,7 @@ python scripts/train.py --configs go2nav go2nav_cpu --logdir logdir/cpu
 python -m scope.viewer --basedir logdir --port 8000
 
 # 4. Evaluate and make videos for YouTube
+#    (try it right away on the included demo checkpoint: --logdir runs/cpu_demo)
 python scripts/evaluate.py --logdir logdir/go2nav_run1 --episodes 20 --video docs/videos/trained.mp4
 python scripts/evaluate.py --random --episodes 20 --video docs/videos/random.mp4
 
@@ -179,7 +181,42 @@ right (see [Design choices](#design-choices-and-limitations)).
 ## Results
 
 <!-- RESULTS -->
-_Results are filled in after training._
+These results come from a **short demo run on a 4-core CPU** (no GPU), done to
+check the whole pipeline end to end and to produce real charts: the
+`go2nav_cpu` config (about 0.66 M parameters), 60,000 environment steps
+(100 minutes of simulated driving), about 15,000 gradient updates, 100 minutes
+of wall-clock time. Its logs and final checkpoint are in `runs/cpu_demo/`. The
+full GPU run (`--configs go2nav`, about 10x larger model, 5x more steps and 4x
+more updates per step) should do considerably better; re-run the commands in
+step 5 above on it to regenerate every figure and the report.
+
+**Evaluation on 30 new random layouts** (`scripts/evaluate.py`, deterministic actions):
+
+| Policy | Return | Goals / episode | Crash rate | Steps survived (max 500) |
+|---|---|---|---|---|
+| Random commands | -14.2 | 0.00 | 100% | 53 |
+| DreamerV3, CPU demo run | **43.4** | **1.23** | **60%** | **308** |
+
+**Training curves.** Episode return, goals and survival time rise steadily
+once the warm-up ends; every world-model loss drops quickly and keeps
+improving.
+
+![training](docs/figures/train_episode.png)
+![world model](docs/figures/train_world_model.png)
+
+**How far ahead can the world model imagine?** (`scripts/openloop_eval.py`)
+After observing 16 real steps, the model imagines 48 more using only the real
+actions. Its velocity predictions stay accurate the whole time (it has learned
+how commands move the dog), while its lidar predictions drift further from
+reality with every imagined step. That growing error is the reason Dreamer
+keeps imagination short (H = 15). This small model's lidar decoder is still
+blurry (error floor about 0.5 m even with observations), which the larger GPU
+model should reduce.
+
+![openloop](docs/figures/wm_openloop_error.png)
+
+**Video of the simulation:** `docs/videos/sim_demo.mp4` (random baseline, then
+the trained agent; chase camera + top view).
 <!-- /RESULTS -->
 
 ## Concept questions

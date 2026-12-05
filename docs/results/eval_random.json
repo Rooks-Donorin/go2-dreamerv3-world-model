@@ -1,0 +1,250 @@
+{
+  "policy": "random",
+  "episodes": 30,
+  "mean_return": -14.172146630304905,
+  "goals_per_episode": 0.0,
+  "crash_rate": 1.0,
+  "mean_steps": 53.36666666666667,
+  "results": [
+    {
+      "episode": 0,
+      "steps": 21,
+      "ret": -13.984687903207526,
+      "goals": 0,
+      "crashed": true,
+      "layout": "corridor"
+    },
+    {
+      "episode": 1,
+      "steps": 41,
+      "ret": -17.884014115316226,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 2,
+      "steps": 18,
+      "ret": -14.59314668209794,
+      "goals": 0,
+      "crashed": true,
+      "layout": "mixed"
+    },
+    {
+      "episode": 3,
+      "steps": 88,
+      "ret": -14.002025873002285,
+      "goals": 0,
+      "crashed": true,
+      "layout": "mixed"
+    },
+    {
+      "episode": 4,
+      "steps": 27,
+      "ret": -11.932007629770885,
+      "goals": 0,
+      "crashed": true,
+      "layout": "corridor"
+    },
+    {
+      "episode": 5,
+      "steps": 31,
+      "ret": -14.46090925210786,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 6,
+      "steps": 14,
+      "ret": -10.436897961458016,
+      "goals": 0,
+      "crashed": true,
+      "layout": "corridor"
+    },
+    {
+      "episode": 7,
+      "steps": 7,
+      "ret": -13.276016010627817,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 8,
+      "steps": 7,
+      "ret": -12.925327107819001,
+      "goals": 0,
+      "crashed": true,
+      "layout": "mixed"
+    },
+    {
+      "episode": 9,
+      "steps": 316,
+      "ret": -24.355539349483838,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 10,
+      "steps": 28,
+      "ret": -15.35960551666468,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 11,
+      "steps": 149,
+      "ret": -33.59514484549935,
+      "goals": 0,
+      "crashed": true,
+      "layout": "corridor"
+    },
+    {
+      "episode": 12,
+      "steps": 28,
+      "ret": -18.397271723709853,
+      "goals": 0,
+      "crashed": true,
+      "layout": "mixed"
+    },
+    {
+      "episode": 13,
+      "steps": 50,
+      "ret": -11.04792331168643,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 14,
+      "steps": 20,
+      "ret": -14.66994314545537,
+      "goals": 0,
+      "crashed": true,
+      "layout": "mixed"
+    },
+    {
+      "episode": 15,
+      "steps": 16,
+      "ret": -11.939905938631378,
+      "goals": 0,
+      "crashed": true,
+      "layout": "corridor"
+    },
+    {
+      "episode": 16,
+      "steps": 29,
+      "ret": -10.113861380120552,
+      "goals": 0,
+      "crashed": true,
+      "layout": "corridor"
+    },
+    {
+      "episode": 17,
+      "steps": 14,
+      "ret": -7.0322353968293,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 18,
+      "steps": 87,
+      "ret": -9.987375005006296,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 19,
+      "steps": 5,
+      "ret": -12.272440042637413,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 20,
+      "steps": 32,
+      "ret": -15.416425027118617,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 21,
+      "steps": 15,
+      "ret": -10.952989590983783,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 22,
+      "steps": 13,
+      "ret": -14.167526378557298,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 23,
+      "steps": 15,
+      "ret": -11.636671099981308,
+      "goals": 0,
+      "crashed": true,
+      "layout": "mixed"
+    },
+    {
+      "episode": 24,
+      "steps": 104,
+      "ret": -10.166366838551104,
+      "goals": 0,
+      "crashed": true,
+      "layout": "corridor"
+    },
+    {
+      "episode": 25,
+      "steps": 54,
+      "ret": -18.900815022918053,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    },
+    {
+      "episode": 26,
+      "steps": 48,
+      "ret": -16.083847923125592,
+      "goals": 0,
+      "crashed": true,
+      "layout": "mixed"
+    },
+    {
+      "episode": 27,
+      "steps": 117,
+      "ret": -16.586631109173087,
+      "goals": 0,
+      "crashed": true,
+      "layout": "corridor"
+    },
+    {
+      "episode": 28,
+      "steps": 126,
+      "ret": -17.258493496648704,
+      "goals": 0,
+      "crashed": true,
+      "layout": "corridor"
+    },
+    {
+      "episode": 29,
+      "steps": 81,
+      "ret": -1.728354230957688,
+      "goals": 0,
+      "crashed": true,
+      "layout": "clutter"
+    }
+  ]
+}

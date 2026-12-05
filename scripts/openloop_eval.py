@@ -67,7 +67,9 @@ def patched_report(self, carry, data):
     _, _, recons = self.dec(dec_carry, feat, jnp.zeros_like(
         rest(obs['is_first'])), training=False)
     for key in ('lidar', 'goal', 'velocity'):
-      metrics[f'{name}/{key}'] = recons[key].pred()
+      # Vector decoders predict in symlog space; symexp maps back to metres.
+      x = recons[key].pred()
+      metrics[f'{name}/{key}'] = jnp.sign(x) * (jnp.exp(jnp.abs(x)) - 1)
     metrics[f'{name}/reward'] = self.rew(self.feat2tensor(feat), 2).pred()
   for key in ('lidar', 'goal', 'velocity', 'reward'):
     metrics[f'true/{key}'] = rest(obs)[key]

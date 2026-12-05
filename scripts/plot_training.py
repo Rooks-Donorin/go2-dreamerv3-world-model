@@ -34,6 +34,11 @@ def series(rows, key):
   return np.array(x), np.array(y)
 
 
+def kfmt(ax):
+  ax.xaxis.set_major_formatter(S.matplotlib.ticker.FuncFormatter(
+      lambda v, _: f'{v / 1000:.0f}k' if v else '0'))
+
+
 def panel(ax, rows, key, title, color, smooth=0.6, ylabel=None):
   x, y = series(rows, key)
   if not len(x):
@@ -43,6 +48,7 @@ def panel(ax, rows, key, title, color, smooth=0.6, ylabel=None):
   ax.plot(x, S.smooth(y, smooth), color=color)
   ax.set_title(title)
   ax.set_xlabel('environment steps')
+  kfmt(ax)
   if ylabel:
     ax.set_ylabel(ylabel)
 
@@ -88,6 +94,7 @@ def main():
           transform=ax.transAxes, color=S.TEXT2, fontsize=8)
   ax.set_title('KL(posterior || prior)')
   ax.set_xlabel('environment steps')
+  kfmt(ax)
   fig.suptitle('World-model losses' + suffix, fontweight='bold')
   fig.tight_layout()
   fig.savefig(OUT / 'train_world_model.png')

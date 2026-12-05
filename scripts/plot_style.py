@@ -5,6 +5,7 @@ Colors come in a fixed order and always mean the same thing across figures
 """
 
 import matplotlib
+import matplotlib.ticker  # noqa: F401
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
