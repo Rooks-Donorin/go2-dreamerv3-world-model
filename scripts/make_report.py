@@ -248,6 +248,13 @@ def build(args):
       ('Training: ', '64-step training sequences, one gradient update every '
        '2 environment steps (train_ratio 512), imagination horizon H = 15.'),
   ])
+  if ev_agent and ev_rand:
+    r.p(f'On {ev_agent["episodes"]} new random layouts the trained agent '
+        f'reached {ev_agent["goals_per_episode"]:.1f} goals per episode and '
+        f'crashed in {ev_agent["crash_rate"] * 100:.0f}% of episodes, versus '
+        f'{ev_rand["goals_per_episode"]:.1f} goals and '
+        f'{ev_rand["crash_rate"] * 100:.0f}% crashes for random commands.',
+        bold_lead='Result. ')
 
   # 2 ------------------------------------------------------------------------
   r.h1('2. Task definition')
@@ -375,9 +382,11 @@ def build(args):
     r.p(f'Collected real-dog data: {real["episodes"]} episodes, '
         f'{real["steps"]:,} steps ({real["seconds"] / 60:.1f} minutes).')
   else:
-    r.p('[Real-dog data: add the number of episodes and minutes recorded here '
-        'after running the two scripts; then re-run make_report.py.]',
-        italic=True)
+    r.p('No real-dog episodes are in data/real_dog/replay for this report, '
+        'so the training run above used simulated data only. The converter '
+        'was tested on a stand-in teleop log generated in simulation '
+        '(tests/test_pipeline.py); recorded logs go into data/real_dog/raw '
+        'and are added to training with --configs go2nav go2nav_real.')
 
   # 5 ------------------------------------------------------------------------
   r.h1('5. DreamerV3 training setup')
@@ -470,6 +479,8 @@ def build(args):
     c = openloop['curves']
     li, lo, ll = c['img/lidar'], c['obs/lidar'], c['last/lidar']
     vi, vl = c['img/velocity'], c['last/velocity']
+    better = [i + 1 for i in range(len(li)) if li[i] < ll[i]]
+    cross = better[0] if better else None
     r.p('I gave the trained world model 16 real steps of a held-out episode '
         '(new random layouts, never seen in training), then let it imagine '
         'the next 48 steps using only the actions that were actually taken, '
@@ -480,7 +491,7 @@ def build(args):
          f'{li[0]:.2f} m one step ahead, {li[14]:.2f} m at step 15 and '
          f'{li[-1]:.2f} m at step {len(li)}. With observations every step '
          f'the error stays flat at about {np.mean(lo):.2f} m, which is the '
-         'reconstruction floor of this small CPU-sized model. So the dream '
+         'reconstruction floor of this model. So the dream '
          f'is {li[14] - np.mean(lo):.2f} m worse than that floor after 15 '
          f'steps and {li[-1] - np.mean(lo):.2f} m worse after {len(li)}: '
          'the longer it imagines without observations, the further it '
@@ -490,12 +501,16 @@ def build(args):
          f'15, {vi[-1]:.2f} at step {len(vi)}), while simply repeating the '
          f'last measured velocity is off by {vl[14]:.2f} at step 15. The '
          'model has learned how commands change the dog\'s motion.'),
-        ('Caveat. ', 'For the first few steps, repeating the last '
-         'lidar scan is more accurate than this small model\'s decoder, '
-         'whose scans are blurry (Figure below). The GPU configuration '
-         '(size12m, about 10x larger) and a longer run are expected to lower '
-         'the floor; re-run scripts/openloop_eval.py on that run to update '
-         'these numbers.'),
+        ('Comparison with a simple baseline. ', (
+            'Repeating the last real lidar scan is only better than the '
+            f'model for the first {cross - 1} imagined step(s); from step '
+            f'{cross} on, the world model\'s imagined scans are closer to '
+            f'reality (at step 15: {li[14]:.2f} m vs {ll[14]:.2f} m), '
+            'because it predicts how the scan changes as the dog moves.')
+         if cross else (
+            'Repeating the last real lidar scan is still more accurate than '
+            'this model\'s imagined scans over the whole horizon; a larger '
+            'model and a longer run should change that.')),
     ])
   r.figure('wm_openloop_error.png', 'Open-loop prediction error versus how '
            'many steps the world model has been imagining without '

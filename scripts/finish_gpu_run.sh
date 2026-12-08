@@ -24,10 +24,8 @@ python scripts/plot_training.py --logdir "$LOGDIR" --label "GPU run, ${STEPS} st
 echo '== 4/5 copying results into runs/gpu_run/'
 mkdir -p runs/gpu_run
 cp "$LOGDIR"/config.yaml "$LOGDIR"/metrics.jsonl "$LOGDIR"/scores.jsonl runs/gpu_run/
-CKPT=$(cat "$LOGDIR/ckpt/latest")
-mkdir -p "runs/gpu_run/ckpt/$CKPT"
-cp "$LOGDIR/ckpt/$CKPT"/{agent.pkl,step.pkl,done} "runs/gpu_run/ckpt/$CKPT/"
-cp "$LOGDIR/ckpt/latest" runs/gpu_run/ckpt/
+# The checkpoint itself is NOT copied: size12m's agent.pkl is over GitHub's
+# 100 MB file limit. It stays in $LOGDIR/ckpt on this PC.
 sed -i "s|^logdir: .*|logdir: runs/gpu_run|" runs/gpu_run/config.yaml
 # Shrink the video so it fits comfortably in git (YouTube gets this one too).
 ffmpeg -loglevel error -y -i docs/videos/dreamerv3_gpu_run.mp4 -vf scale=1120:-2 \
@@ -35,7 +33,7 @@ ffmpeg -loglevel error -y -i docs/videos/dreamerv3_gpu_run.mp4 -vf scale=1120:-2
 mv docs/videos/dreamerv3_gpu_run_small.mp4 docs/videos/dreamerv3_gpu_run.mp4
 
 echo '== 5/5 pushing to GitHub'
-git add runs/gpu_run docs/figures docs/results docs/videos
+git add runs/gpu_run/*.yaml runs/gpu_run/*.jsonl docs/figures docs/results docs/videos
 git -c user.name="${GIT_NAME:-Rooks-Donorin}" -c user.email="${GIT_EMAIL:-47398250+Rooks-Donorin@users.noreply.github.com}" commit -m "GPU run results (${STEPS} steps)"
 if git push; then
   echo 'Pushed. On the laptop: git pull, then build the report.'

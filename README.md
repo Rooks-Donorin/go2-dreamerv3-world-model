@@ -17,7 +17,7 @@ then trains its actor and critic inside that model's imagination.
 |---|---|
 | ![sim](docs/figures/sim_frame.png) | ![layouts](docs/figures/data_layouts.png) |
 
-**Video (simulation and real dog):** <!-- YOUTUBE --> _YouTube link goes here_ <!-- /YOUTUBE -->
+**Video (simulation and real dog):** <!-- YOUTUBE --> https://youtube.com/shorts/YnQRqNSSNUA <!-- /YOUTUBE -->
 
 **Write-up:** [`docs/Go2_DreamerV3_World_Model_Report.docx`](docs/Go2_DreamerV3_World_Model_Report.docx)
 
@@ -64,6 +64,7 @@ real_dog/
 configs/go2nav.yaml         DreamerV3 settings for this task
 data/                       the collected training data (see data/README.md)
 docs/                       Word report, figures, results, videos
+runs/gpu_run/               logs + config of the main GPU run
 runs/cpu_demo/              logs + final checkpoint of the CPU demo run
 tests/                      tests for the env, data format and converter
 third_party/dreamerv3       official DreamerV3, pinned git submodule
@@ -192,21 +193,20 @@ right (see [Design choices](#design-choices-and-limitations)).
 ## Results
 
 <!-- RESULTS -->
-These results come from a **short demo run on a 4-core CPU** (no GPU), done to
-check the whole pipeline end to end and to produce real charts: the
-`go2nav_cpu` config (about 0.66 M parameters), 60,000 environment steps
-(100 minutes of simulated driving), about 15,000 gradient updates, 100 minutes
-of wall-clock time. Its logs and final checkpoint are in `runs/cpu_demo/`. The
-full GPU run (`--configs go2nav`, about 10x larger model, 5x more steps and 4x
-more updates per step) should do considerably better; re-run the commands in
-step 5 above on it to regenerate every figure and the report.
+**Main run (GPU):** `--configs go2nav` (size12m world model) on an NVIDIA GPU
+under WSL2: **300,000 environment steps** (8.3 hours of simulated driving),
+about **148,000 gradient updates**, under 4 hours of wall-clock time. Logs and
+config are in `runs/gpu_run/` (the 100 MB+ checkpoint is not in git).
+A short CPU demo run (`go2nav_cpu`, 60,000 steps) is kept in `runs/cpu_demo/`
+for comparison and includes its checkpoint.
 
 **Evaluation on 30 new random layouts** (`scripts/evaluate.py`, deterministic actions):
 
 | Policy | Return | Goals / episode | Crash rate | Steps survived (max 500) |
 |---|---|---|---|---|
 | Random commands | -14.2 | 0.00 | 100% | 53 |
-| DreamerV3, CPU demo run | **43.4** | **1.23** | **60%** | **308** |
+| DreamerV3, CPU demo run (60k steps) | 43.4 | 1.23 | 60% | 308 |
+| **DreamerV3, GPU run (300k steps)** | **116.8** | **3.33** | **17%** | **452** |
 
 **Training curves.** Episode return, goals and survival time rise steadily
 once the warm-up ends; every world-model loss drops quickly and keeps
@@ -217,17 +217,17 @@ improving.
 
 **How far ahead can the world model imagine?** (`scripts/openloop_eval.py`)
 After observing 16 real steps, the model imagines 48 more using only the real
-actions. Its velocity predictions stay accurate the whole time (it has learned
-how commands move the dog), while its lidar predictions drift further from
-reality with every imagined step. That growing error is the reason Dreamer
-keeps imagination short (H = 15). This small model's lidar decoder is still
-blurry (error floor about 0.5 m even with observations), which the larger GPU
-model should reduce.
+actions. Lidar error with observations every step is about 0.27 m; imagined
+open loop it grows from 0.29 m (1 step) to 0.42 m at step 15 and 0.65 m at
+step 48. Velocity error stays flat (about 0.05) the whole time, while just
+repeating the last measurement drifts to 0.34. From step 4 on the imagined
+lidar beats "repeat the last scan". The growing error over long horizons is
+why Dreamer keeps imagination short (H = 15).
 
 ![openloop](docs/figures/wm_openloop_error.png)
 
-**Video of the simulation:** `docs/videos/sim_demo.mp4` (random baseline, then
-the trained agent; chase camera + top view).
+**Videos:** `docs/videos/dreamerv3_gpu_run.mp4` (trained agent) and
+`docs/videos/sim_demo.mp4` (random baseline, then the CPU demo agent).
 <!-- /RESULTS -->
 
 ## Concept questions
