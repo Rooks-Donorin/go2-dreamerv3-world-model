@@ -115,7 +115,8 @@ def fig_rewards(sim, real):
   rew = np.concatenate([ep['reward'][1:] for _, ep, _ in sim])
   symlog = np.sign(rew) * np.log1p(np.abs(rew))
   fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.3))
-  axes[0].hist(rew, bins=60, color=S.BLUE, edgecolor='white', log=True)
+  axes[0].hist(rew, bins=60, color=S.BLUE, edgecolor='white', log=True,
+               label='simulator prefill')
   axes[0].set_xlabel('reward per step (raw)')
   axes[0].set_ylabel('steps (log scale)')
   axes[0].set_title('Raw rewards: tiny shaping terms vs +-10 events')

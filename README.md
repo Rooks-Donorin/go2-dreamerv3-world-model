@@ -184,7 +184,7 @@ right (see [Design choices](#design-choices-and-limitations)).
 | Every `train_ratio` env steps, sample 64-step sequences and train world model + actor-critic | `configs/go2nav.yaml`: `batch_length: 64`, `batch_size: 16`, `train_ratio: 512` -> one update per 2 env steps (16 x 64 = 1,024 replayed steps per update / 512) |
 | Domain randomization in `reset()`: boxes, cylinders, corridors, goal waypoints | `go2wm/obstacles.py`, called from `Go2NavEnv.reset()`; also randomizes velocity lag, command noise and lidar noise |
 | Real-dog teleop data -> replay episodes | `real_dog/record_teleop.py` and `real_dog/convert_teleop_to_replay.py`, guide in `real_dog/README.md` |
-| Collected training data in a folder | `data/` |
+| Collected training data in a folder | `data/` (sim prefill: 64 episodes, 5,000 steps; real Go2 teleop: 1 recording of 5.5 min, converted to 7 replay episodes, 1,305 steps) |
 | Training code | `scripts/train.py`, `configs/go2nav.yaml`, `go2wm/` |
 | Detailed README | this file |
 | Word document with charts | `docs/Go2_DreamerV3_World_Model_Report.docx` |
