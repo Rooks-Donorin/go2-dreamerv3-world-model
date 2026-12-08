@@ -6,6 +6,7 @@
 #
 #   bash scripts/finish_gpu_run.sh logdir/go2nav_run1
 set -euo pipefail
+unset PYTHONPATH   # ignore a sourced ROS environment (see setup_wsl.sh)
 LOGDIR=${1:-logdir/go2nav_run1}
 export MUJOCO_GL=${MUJOCO_GL:-egl}
 

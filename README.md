@@ -88,6 +88,10 @@ bash setup_wsl.sh            # Python 3.11 venv, CUDA JAX, MuJoCo, runs the test
 source .venv/bin/activate
 ```
 
+If you have ROS sourced in `~/.bashrc` (e.g. ROS 2 Jazzy), run `unset PYTHONPATH`
+in the terminal before using this repo; ROS's Python packages otherwise leak
+into the venv (symptom: `No module named 'lark'` from a launch_testing pytest plugin).
+
 No GPU? Install `jax==0.4.33` instead of `jax[cuda12]` and add the
 `go2nav_cpu` config block (smaller networks).
 
