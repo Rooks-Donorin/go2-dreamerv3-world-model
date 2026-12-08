@@ -13,6 +13,12 @@
 #   bash setup_wsl.sh
 set -euo pipefail
 
+# A sourced ROS environment (e.g. /opt/ros/jazzy/setup.bash in ~/.bashrc)
+# puts ROS's Python 3.12 packages on PYTHONPATH, which breaks this Python 3.11
+# venv (pytest plugins, mismatched compiled modules). Ignore it here.
+unset PYTHONPATH
+export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+
 sudo apt-get update
 sudo apt-get install -y git ffmpeg libegl1 libgl1 libosmesa6 curl
 

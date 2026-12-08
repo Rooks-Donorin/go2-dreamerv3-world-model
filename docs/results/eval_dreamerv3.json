@@ -1,250 +1,250 @@
 {
   "policy": "dreamerv3",
   "episodes": 30,
-  "mean_return": 43.44689245967118,
-  "goals_per_episode": 1.2333333333333334,
-  "crash_rate": 0.6,
-  "mean_steps": 308.26666666666665,
+  "mean_return": 116.77666908328278,
+  "goals_per_episode": 3.3333333333333335,
+  "crash_rate": 0.16666666666666666,
+  "mean_steps": 452.46666666666664,
   "results": [
     {
       "episode": 0,
       "steps": 500,
-      "ret": 10.041304592832645,
-      "goals": 0,
+      "ret": 138.1413058104546,
+      "goals": 4,
       "crashed": false,
       "layout": "corridor"
     },
     {
       "episode": 1,
-      "steps": 365,
-      "ret": -12.989429137325995,
-      "goals": 0,
+      "steps": 500,
+      "ret": 88.97687792476374,
+      "goals": 2,
+      "crashed": false,
+      "layout": "corridor"
+    },
+    {
+      "episode": 2,
+      "steps": 204,
+      "ret": 27.383852696192776,
+      "goals": 1,
       "crashed": true,
       "layout": "mixed"
     },
     {
-      "episode": 2,
-      "steps": 355,
-      "ret": 101.2994322395835,
-      "goals": 4,
-      "crashed": true,
-      "layout": "clutter"
-    },
-    {
       "episode": 3,
       "steps": 500,
-      "ret": 152.3934217803085,
+      "ret": 31.994470680178754,
+      "goals": 1,
+      "crashed": false,
+      "layout": "corridor"
+    },
+    {
+      "episode": 4,
+      "steps": 500,
+      "ret": 195.46640434387615,
       "goals": 5,
       "crashed": false,
       "layout": "clutter"
     },
     {
-      "episode": 4,
-      "steps": 333,
-      "ret": 77.36287881503112,
-      "goals": 3,
-      "crashed": true,
+      "episode": 5,
+      "steps": 500,
+      "ret": 188.4740648631966,
+      "goals": 6,
+      "crashed": false,
       "layout": "clutter"
     },
     {
-      "episode": 5,
-      "steps": 91,
-      "ret": -3.685087454086098,
-      "goals": 0,
-      "crashed": true,
-      "layout": "corridor"
-    },
-    {
       "episode": 6,
-      "steps": 246,
-      "ret": 66.35221936292645,
-      "goals": 2,
-      "crashed": true,
+      "steps": 500,
+      "ret": 208.17662779248496,
+      "goals": 6,
+      "crashed": false,
       "layout": "clutter"
     },
     {
       "episode": 7,
-      "steps": 76,
-      "ret": 13.736124653097217,
+      "steps": 500,
+      "ret": 21.003830046232366,
       "goals": 0,
-      "crashed": true,
-      "layout": "clutter"
+      "crashed": false,
+      "layout": "mixed"
     },
     {
       "episode": 8,
       "steps": 500,
-      "ret": 116.93537520894051,
-      "goals": 3,
+      "ret": 187.96299236083507,
+      "goals": 5,
+      "crashed": false,
+      "layout": "clutter"
+    },
+    {
+      "episode": 9,
+      "steps": 500,
+      "ret": 132.29841264636522,
+      "goals": 4,
       "crashed": false,
       "layout": "corridor"
     },
     {
-      "episode": 9,
-      "steps": 164,
-      "ret": 40.25660701752143,
-      "goals": 1,
-      "crashed": true,
-      "layout": "clutter"
-    },
-    {
       "episode": 10,
       "steps": 500,
-      "ret": 145.97570502276184,
+      "ret": 5.993462407218484,
+      "goals": 0,
+      "crashed": false,
+      "layout": "mixed"
+    },
+    {
+      "episode": 11,
+      "steps": 500,
+      "ret": 141.65432696379978,
       "goals": 4,
       "crashed": false,
       "layout": "clutter"
     },
     {
-      "episode": 11,
-      "steps": 500,
-      "ret": 22.85863468771489,
-      "goals": 0,
-      "crashed": false,
-      "layout": "corridor"
-    },
-    {
       "episode": 12,
       "steps": 500,
-      "ret": 41.93703651947686,
-      "goals": 0,
+      "ret": 187.60633461266704,
+      "goals": 6,
       "crashed": false,
       "layout": "clutter"
     },
     {
       "episode": 13,
-      "steps": 144,
-      "ret": 43.76022960287033,
-      "goals": 2,
-      "crashed": true,
-      "layout": "corridor"
+      "steps": 500,
+      "ret": 180.7371191213174,
+      "goals": 6,
+      "crashed": false,
+      "layout": "clutter"
     },
     {
       "episode": 14,
       "steps": 500,
-      "ret": 49.81051784016984,
-      "goals": 2,
+      "ret": 149.45885322028712,
+      "goals": 4,
       "crashed": false,
       "layout": "corridor"
     },
     {
       "episode": 15,
       "steps": 500,
-      "ret": 35.44714793548415,
-      "goals": 1,
+      "ret": 201.38709887391903,
+      "goals": 7,
       "crashed": false,
-      "layout": "corridor"
+      "layout": "clutter"
     },
     {
       "episode": 16,
-      "steps": 162,
-      "ret": 9.794045617332555,
-      "goals": 0,
-      "crashed": true,
-      "layout": "corridor"
+      "steps": 500,
+      "ret": 169.9646070870247,
+      "goals": 5,
+      "crashed": false,
+      "layout": "clutter"
     },
     {
       "episode": 17,
-      "steps": 141,
-      "ret": 13.984538096718856,
-      "goals": 0,
-      "crashed": true,
-      "layout": "clutter"
+      "steps": 500,
+      "ret": 147.8997010524443,
+      "goals": 3,
+      "crashed": false,
+      "layout": "mixed"
     },
     {
       "episode": 18,
       "steps": 500,
-      "ret": 27.510339462040413,
-      "goals": 1,
+      "ret": 139.59089141019055,
+      "goals": 4,
       "crashed": false,
-      "layout": "mixed"
+      "layout": "clutter"
     },
     {
       "episode": 19,
-      "steps": 500,
-      "ret": 59.67455419344515,
+      "steps": 400,
+      "ret": 60.15448300607282,
       "goals": 1,
-      "crashed": false,
-      "layout": "corridor"
+      "crashed": true,
+      "layout": "mixed"
     },
     {
       "episode": 20,
-      "steps": 132,
-      "ret": 22.902948450619334,
+      "steps": 500,
+      "ret": 30.41102515472321,
       "goals": 1,
-      "crashed": true,
+      "crashed": false,
       "layout": "mixed"
     },
     {
       "episode": 21,
-      "steps": 500,
-      "ret": 118.63302082298299,
-      "goals": 2,
-      "crashed": false,
+      "steps": 178,
+      "ret": 21.585146001541695,
+      "goals": 1,
+      "crashed": true,
       "layout": "corridor"
     },
     {
       "episode": 22,
-      "steps": 21,
-      "ret": -6.0908446091978945,
-      "goals": 0,
-      "crashed": true,
-      "layout": "corridor"
+      "steps": 500,
+      "ret": 74.9630956839254,
+      "goals": 2,
+      "crashed": false,
+      "layout": "mixed"
     },
     {
       "episode": 23,
-      "steps": 179,
-      "ret": 3.7424305753728415,
-      "goals": 0,
-      "crashed": true,
-      "layout": "mixed"
+      "steps": 500,
+      "ret": 218.36890835382516,
+      "goals": 8,
+      "crashed": false,
+      "layout": "corridor"
     },
     {
       "episode": 24,
-      "steps": 75,
-      "ret": -5.033894408802579,
-      "goals": 0,
-      "crashed": true,
-      "layout": "clutter"
-    },
-    {
-      "episode": 25,
-      "steps": 166,
-      "ret": 8.647156688758484,
-      "goals": 0,
+      "steps": 161,
+      "ret": 22.27923010202624,
+      "goals": 1,
       "crashed": true,
       "layout": "corridor"
     },
     {
-      "episode": 26,
-      "steps": 244,
-      "ret": 60.685079579286246,
-      "goals": 2,
-      "crashed": true,
-      "layout": "mixed"
-    },
-    {
-      "episode": 27,
+      "episode": 25,
       "steps": 500,
-      "ret": 14.711724536138275,
+      "ret": -0.6294829508550173,
       "goals": 0,
       "crashed": false,
       "layout": "mixed"
     },
     {
-      "episode": 28,
-      "steps": 271,
-      "ret": 56.247081757410655,
-      "goals": 2,
+      "episode": 26,
+      "steps": 131,
+      "ret": 13.882707325762865,
+      "goals": 1,
       "crashed": true,
-      "layout": "clutter"
+      "layout": "corridor"
+    },
+    {
+      "episode": 27,
+      "steps": 500,
+      "ret": 167.32374996336227,
+      "goals": 3,
+      "crashed": false,
+      "layout": "corridor"
+    },
+    {
+      "episode": 28,
+      "steps": 500,
+      "ret": 184.97435247894356,
+      "goals": 5,
+      "crashed": false,
+      "layout": "corridor"
     },
     {
       "episode": 29,
-      "steps": 83,
-      "ret": 16.50647434072308,
-      "goals": 1,
-      "crashed": true,
-      "layout": "clutter"
+      "steps": 500,
+      "ret": 165.81562346570607,
+      "goals": 4,
+      "crashed": false,
+      "layout": "mixed"
     }
   ]
 }

@@ -37,6 +37,13 @@ import sys
 import time
 from functools import partial as bind
 
+# If a ROS environment is sourced, its Python packages (/opt/ros/...) are on
+# PYTHONPATH and can shadow this venv's packages. Drop them.
+_ros = [p for p in sys.path if '/opt/ros/' in p]
+if _ros:
+  print('Ignoring ROS Python paths:', ', '.join(_ros))
+  sys.path[:] = [p for p in sys.path if '/opt/ros/' not in p]
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DREAMER = ROOT / 'third_party' / 'dreamerv3'
 sys.path.insert(0, str(ROOT))
