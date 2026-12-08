@@ -4,3 +4,4 @@ __pycache__/
 logdir/
 *.egg-info/
 .pytest_cache/
+runs/*/ckpt/
