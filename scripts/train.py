@@ -27,12 +27,14 @@ Usage (from the repo root):
 Any config value can be overridden on the command line, e.g.
   --run.steps 1e5 --run.train_ratio 256 --batch_size 8
 Re-running with the same --logdir resumes from the last checkpoint.
+Add --run.duration 14400 to stop by itself after 4 hours (wall clock).
 """
 
 import collections
 import os
 import pathlib
 import sys
+import time
 from functools import partial as bind
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -250,7 +252,13 @@ def train(config):
   policy = lambda *a: agent.policy(*a, mode='train')
   driver.reset(agent.init_policy)
   should_train(step)              # start counting update credit from here
+  # Optional wall-clock limit: --run.duration 14400 stops after 4 hours
+  # (0 = no limit). A checkpoint is saved when it stops.
+  start_time = time.time()
   while step < args.steps:
+    if args.duration and time.time() - start_time > args.duration:
+      print(f'Time limit of {args.duration} s reached at step {int(step)}.')
+      break
     driver(policy, steps=10)
 
     if should_report(step) and len(replay):

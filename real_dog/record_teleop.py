@@ -19,9 +19,9 @@ Press Ctrl+C to stop; the log is saved to data/real_dog/raw/<timestamp>.npz.
 Then run convert_teleop_to_replay.py to turn raw logs into DreamerV3 replay
 episodes.
 
-Usage:
-  pip install unitree_sdk2py   (see github.com/unitreerobotics/unitree_sdk2_python)
-  python real_dog/record_teleop.py --iface enp3s0
+Usage (Linux):    python real_dog/record_teleop.py --iface enp3s0
+Usage (Windows):  python real_dog\record_teleop.py --iface Ethernet
+  (the adapter name from `Get-NetAdapter` in PowerShell; see real_dog/README.md)
 
 IMPORTANT - check these on your dog before a long session (see README):
   * topic names: rt/sportmodestate, rt/wirelesscontroller, rt/utlidar/cloud
@@ -33,6 +33,7 @@ IMPORTANT - check these on your dog before a long session (see README):
 """
 
 import argparse
+import os
 import pathlib
 import sys
 import threading
@@ -166,6 +167,10 @@ def main():
   from unitree_sdk2py.idl.unitree_go.msg.dds_ import (
       SportModeState_, WirelessController_)
 
+  if os.name == 'nt':
+    # The SDK's DDS config writes a log to /tmp; make sure it exists on
+    # Windows (it becomes C:\\tmp).
+    os.makedirs('/tmp', exist_ok=True)
   if args.iface:
     ChannelFactoryInitialize(0, args.iface)
   else:

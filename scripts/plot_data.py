@@ -156,13 +156,19 @@ def fig_lidar_episode(sim):
 
 
 def main():
+  import argparse
+  parser = argparse.ArgumentParser()
+  parser.add_argument('--no-render', action='store_true',
+                      help='skip the MuJoCo-rendered figures (no GPU/EGL)')
+  args = parser.parse_args()
   S.setup()
   OUT.mkdir(parents=True, exist_ok=True)
   sim = load('data/sim_prefill')
   real = load('data/real_dog/replay')
   print(f'sim episodes: {len(sim)}, real-dog episodes: {len(real)}')
-  fig_layouts()
-  fig_sim_frame()
+  if not args.no_render:
+    fig_layouts()
+    fig_sim_frame()
   fig_actions(sim)
   fig_episodes(sim)
   fig_rewards(sim, real)

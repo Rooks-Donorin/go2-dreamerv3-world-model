@@ -101,7 +101,10 @@ use `export MUJOCO_GL=osmesa` (slower, but works everywhere).
 python scripts/collect_prefill.py
 
 # 2. Train DreamerV3 (GPU). Resumes automatically if run again.
-python scripts/train.py --configs go2nav --logdir logdir/go2nav_run1
+#    --run.duration 14400 stops it by itself after 4 hours of wall-clock time.
+python scripts/train.py --configs go2nav --logdir logdir/go2nav_run1 --run.duration 14400
+#    ...then evaluate + plot + copy results into the repo + push, in one go:
+bash scripts/finish_gpu_run.sh logdir/go2nav_run1
 #    ...with real-dog data mixed in:
 python scripts/train.py --configs go2nav go2nav_real --logdir logdir/go2nav_real
 #    ...on CPU (tiny model):
@@ -121,6 +124,10 @@ python scripts/plot_training.py --logdir logdir/go2nav_run1 --label "GPU run"
 python scripts/openloop_eval.py --logdir logdir/go2nav_run1
 python scripts/make_report.py
 ```
+
+Only a Windows laptop without a GPU? It can still record and convert real-dog
+data and build the Word report: see "Windows laptop setup" in
+`real_dog/README.md` (`requirements-laptop.txt`, no WSL needed).
 
 How long does training take? A full 300,000-step run is about 8 hours of
 simulated driving. With `size12m` and `train_ratio 512` that is roughly 150,000

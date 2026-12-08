@@ -1,0 +1,10 @@
+# Minimal Windows laptop setup (no GPU, no WSL needed):
+# record real-dog data, convert it, plot it, and build the Word report.
+# Use Python 3.10 (cyclonedds 0.10.2, needed by the Unitree SDK, has Windows
+# wheels only up to Python 3.10).
+numpy==1.26.4
+matplotlib
+python-docx
+cyclonedds==0.10.2
+# Then install the Unitree SDK itself (pure Python):
+#   pip install --no-deps git+https://github.com/unitreerobotics/unitree_sdk2_python.git

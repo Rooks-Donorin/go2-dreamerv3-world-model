@@ -17,6 +17,30 @@ data/real_dog/replay/*.npz                        DreamerV3 replay episodes
 mixed into the replay buffer with the simulated data
 ```
 
+## 0. Windows laptop setup (no WSL, no GPU)
+
+Everything in this folder, plus `scripts/make_report.py`, runs on plain
+Windows. In PowerShell:
+
+```powershell
+# Python 3.10 from python.org (per-user install, tick "Add python.exe to PATH")
+git clone https://github.com/Rooks-Donorin/go2-dreamerv3-world-model.git
+cd go2-dreamerv3-world-model
+py -3.10 -m venv .venv
+.venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope Process Bypass
+pip install -r requirements-laptop.txt
+pip install --no-deps git+https://github.com/unitreerobotics/unitree_sdk2_python.git
+Get-NetAdapter                       # note the wired adapter's Name, e.g. "Ethernet"
+```
+
+Give the wired adapter the static IP `192.168.123.222`, mask `255.255.255.0`
+(Settings > Network > Ethernet > IP assignment > Manual), plug into the dog,
+and check `ping 192.168.123.161`. Then use `--iface Ethernet` (your adapter's
+name) in the commands below, with `python real_dog\record_teleop.py ...`.
+If nothing arrives in `--check`, Windows Firewall may be blocking the DDS
+traffic: allow Python on Private/Public networks when Windows asks, or try
+from Linux.
+
 ## 1. Before you record
 
 1. Install the SDK on the laptop: <https://github.com/unitreerobotics/unitree_sdk2_python>
