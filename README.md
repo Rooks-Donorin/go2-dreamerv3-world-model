@@ -17,7 +17,7 @@ then trains its actor and critic inside that model's imagination.
 |---|---|
 | ![sim](docs/figures/sim_frame.png) | ![layouts](docs/figures/data_layouts.png) |
 
-**Video (simulation and real dog):** <!-- YOUTUBE --> https://youtube.com/shorts/YnQRqNSSNUA <!-- /YOUTUBE -->
+**Video (simulation and real dog):** <!-- YOUTUBE --> https://youtu.be/H2q9p0UJQcE https://youtube.com/shorts/YnQRqNSSNUA <!-- /YOUTUBE -->
 
 **Write-up:** [`docs/Go2_DreamerV3_World_Model_Report.docx`](docs/Go2_DreamerV3_World_Model_Report.docx)
 
